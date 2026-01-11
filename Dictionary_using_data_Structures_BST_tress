@@ -1,0 +1,137 @@
+package assignment;
+
+class Node {
+ String word;
+ Node left, right;
+
+ public Node(String word) {
+     this.word = word;
+     this.left = this.right = null;
+ }
+}
+
+class DictionaryBST {
+
+ Node root;
+
+ public void insert(String word) {
+     root = insertRec(root, word);
+ }
+
+ private Node insertRec(Node root, String word) {
+     if (root == null) {
+         root = new Node(word);
+         return root;
+     }
+
+     if (word.compareTo(root.word) < 0) {
+         root.left = insertRec(root.left, word);
+     } else if (word.compareTo(root.word) > 0) {
+         root.right = insertRec(root.right, word);
+     }
+
+     return root;
+ }
+
+ public boolean search(String word) {
+     return searchRec(root, word);
+ }
+
+ private boolean searchRec(Node root, String word) {
+     if (root == null) {
+         return false;
+     }
+     if (root.word.equals(word)) {
+         return true;
+     }
+
+     if (word.compareTo(root.word) < 0) {
+         return searchRec(root.left, word);
+     } else {
+         return searchRec(root.right, word);
+     }
+ }
+
+ 
+ public void delete(String word) {
+     root = deleteRec(root, word);
+ }
+
+ private Node deleteRec(Node root, String word) {
+     if (root == null)
+    	 return root;
+
+     if (word.compareTo(root.word) < 0) {
+         root.left = deleteRec(root.left, word);
+     }
+     else if (word.compareTo(root.word) > 0) {
+         root.right = deleteRec(root.right, word);
+     }
+     else {
+         
+         if (root.left == null && root.right == null)
+             return null;
+
+     
+         else if (root.left == null)
+             return root.right;
+         else if (root.right == null)
+             return root.left;
+
+        
+         root.word = minValue(root.right);
+
+         root.right = deleteRec(root.right, root.word);
+     }
+
+     return root;
+ }
+
+ private String minValue(Node root) {
+     String minV = root.word;
+     while (root.left != null) {
+         minV = root.left.word;
+         root = root.left;
+     }
+     return minV;
+ }
+
+
+ public void display() {
+     System.out.println("Dictionary Words (A-Z):");
+     inorder(root);
+     System.out.println();
+ }
+
+ private void inorder(Node root) {
+     if (root != null) {
+         inorder(root.left);
+         System.out.print(root.word + " ");
+         inorder(root.right);
+     }
+ }
+}
+
+public class MainClass {
+ public static void main(String[] args) {
+
+     DictionaryBST dict = new DictionaryBST();
+
+     dict.insert("apple");
+     dict.insert("banana");
+     dict.insert("cat");
+     dict.insert("dog");
+     dict.insert("ball");
+
+     dict.display();
+
+     System.out.println("Searching 'cat': " + dict.search("cat"));
+     System.out.println("Searching 'hello': " + dict.search("hello"));
+
+     dict.delete("banana");
+     System.out.println("After deleting 'banana':");
+     dict.display();
+ }
+}
+
+
